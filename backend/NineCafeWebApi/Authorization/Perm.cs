@@ -45,6 +45,12 @@ namespace NineCafeWebApi.Authorization
         // RECOMMENDATION ENGINE
         public const string RECOMMENDATION_READ = "recommendation.read";
 
+        // ACCOUNTING & FINANCIAL REPORTS
+        public const string ACCOUNTING_READ = "accounting.read";
+        public const string ACCOUNTING_CREATE = "accounting.create";
+        public const string ACCOUNTING_UPDATE = "accounting.update";
+        public const string ACCOUNTING_DELETE = "accounting.delete";
+
         // Helper to retrieve all permission constants (useful for seeding DB)
         public static IReadOnlyList<string> GetAll()
         {

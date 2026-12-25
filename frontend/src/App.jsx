@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { apiRequest, clearSession, getSession, saveSession } from './api.js'
+import AccountingTab from './components/AccountingTab.jsx'
 import InferenceLabTab from './components/InferenceLabTab.jsx'
 import ProductsTab from './components/ProductsTab.jsx'
 import RulesTab from './components/RulesTab.jsx'
@@ -136,6 +137,9 @@ export default function App() {
         <button className={tab === 'products' ? 'tab active' : 'tab'} onClick={() => setTab('products')}>
           Products ({products.length})
         </button>
+        <button className={tab === 'accounting' ? 'tab active' : 'tab'} onClick={() => setTab('accounting')}>
+          Accounting &amp; Report
+        </button>
       </nav>
 
       {error && <div className="alert alert-error">{error}</div>}
@@ -148,6 +152,7 @@ export default function App() {
         {tab === 'products' && (
           <ProductsTab products={products} onRefresh={loadData} canWrite={canWrite} />
         )}
+        {tab === 'accounting' && <AccountingTab canWrite={canWrite} />}
       </main>
     </div>
   )

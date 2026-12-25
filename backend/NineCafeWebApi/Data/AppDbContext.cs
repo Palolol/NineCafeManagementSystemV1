@@ -17,6 +17,7 @@ namespace NineCafeWebApi.Data
         public DbSet<UserRole> UserRoles { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<RecommendationRule> RecommendationRules { get; set; }
+        public DbSet<AccountingEntry> AccountingEntries { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -134,6 +135,22 @@ namespace NineCafeWebApi.Data
                 .HasForeignKey(r => r.TargetSku)
                 .HasPrincipalKey(p => p.Sku)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // ==========================================
+            // 5. AccountingEntry (General Ledger)
+            // ==========================================
+            modelBuilder.Entity<AccountingEntry>()
+                .HasIndex(a => a.ReferenceCode)
+                .IsUnique();
+
+            modelBuilder.Entity<AccountingEntry>()
+                .HasIndex(a => a.EntryDate);
+
+            modelBuilder.Entity<AccountingEntry>()
+                .HasOne(a => a.CreatedByUser)
+                .WithMany()
+                .HasForeignKey(a => a.CreatedByUserId)
+                .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }

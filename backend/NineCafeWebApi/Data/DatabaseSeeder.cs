@@ -179,6 +179,36 @@ namespace NineCafeWebApi.Data
                 );
                 await context.SaveChangesAsync();
             }
+
+            // =========================================================
+            // 8. SEED SAMPLE ACCOUNTING ENTRIES (Current Month Ledger)
+            // =========================================================
+            if (!await context.AccountingEntries.AnyAsync())
+            {
+                var now = DateTime.UtcNow;
+                var adminId = await context.Users
+                    .Where(u => u.Username == "admin")
+                    .Select(u => (int?)u.Id)
+                    .FirstOrDefaultAsync();
+                int y = now.Year;
+                int m = now.Month;
+                int d(int day) => Math.Min(day, DateTime.DaysInMonth(y, m));
+
+                context.AccountingEntries.AddRange(
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-001", EntryDate = new DateTime(y, m, d(1)), EntryType = "income", Category = "Coffee Sales", Description = "Daily coffee sales (Espresso, Latte, Americano)", AmountUsd = 145.50m, PaymentMethod = "aba_khqr", Note = "ចំណូលលក់កាហ្វេប្រចាំថ្ងៃ", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-002", EntryDate = new DateTime(y, m, d(1)), EntryType = "income", Category = "Bakery Sales", Description = "Croissant and muffin counter sales", AmountUsd = 52.00m, PaymentMethod = "cash", Note = "ចំណូលលក់នំប៉័ង", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-003", EntryDate = new DateTime(y, m, d(2)), EntryType = "expense", Category = "Ingredients", Description = "Roasted coffee beans (10 kg)", AmountUsd = 95.00m, PaymentMethod = "cash", Note = "ទិញគ្រាប់កាហ្វេ", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-004", EntryDate = new DateTime(y, m, d(3)), EntryType = "income", Category = "Coffee Sales", Description = "Weekend coffee sales", AmountUsd = 210.00m, PaymentMethod = "aba_khqr", Note = "ចំណូលចុងសប្តាហ៍", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-005", EntryDate = new DateTime(y, m, d(5)), EntryType = "expense", Category = "Milk & Ice", Description = "Fresh milk cartons & daily ice supply", AmountUsd = 48.00m, PaymentMethod = "cash", Note = "ទិញទឹកដោះគោ និងទឹកកក", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-006", EntryDate = new DateTime(y, m, d(8)), EntryType = "income", Category = "Tea & Add-ons", Description = "Matcha Latte & syrup add-on sales", AmountUsd = 98.25m, PaymentMethod = "card", Note = "ចំណូលតែ និងបន្ថែមរសជាតិ", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-007", EntryDate = new DateTime(y, m, d(10)), EntryType = "expense", Category = "Utilities", Description = "Electricity & water bill (EDC/PPWSA)", AmountUsd = 68.50m, PaymentMethod = "bank", Note = "ថ្លៃភ្លើង និងទឹកប្រចាំខែ", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-008", EntryDate = new DateTime(y, m, d(12)), EntryType = "income", Category = "Coffee Sales", Description = "Mid-month coffee sales", AmountUsd = 185.00m, PaymentMethod = "aba_khqr", Note = "ចំណូលពាក់កណ្តាលខែ", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-009", EntryDate = new DateTime(y, m, d(15)), EntryType = "expense", Category = "Salary", Description = "Barista & cashier monthly salary advance", AmountUsd = 180.00m, PaymentMethod = "bank", Note = "ប្រាក់ខែបុគ្គលិក", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-010", EntryDate = new DateTime(y, m, d(18)), EntryType = "income", Category = "Bakery Sales", Description = "Bulk pastry order for local office", AmountUsd = 120.00m, PaymentMethod = "aba_khqr", Note = "ការបញ្ជាទិញនំសម្រាប់ក្រុមហ៊ុន", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now },
+                    new AccountingEntry { ReferenceCode = $"ACC-{y}{m:00}-011", EntryDate = new DateTime(y, m, d(20)), EntryType = "withdrawal", Category = "Owner Withdrawal", Description = "Owner cash withdrawal", AmountUsd = 100.00m, PaymentMethod = "cash", Note = "ម្ចាស់ហាងដកប្រាក់", CreatedByUserId = adminId, CreatedAt = now, UpdatedAt = now }
+                );
+                await context.SaveChangesAsync();
+            }
         }
     }
 }

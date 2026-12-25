@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using NineCafeWebApi.Authorization;
 using NineCafeWebApi.Data;
+using NineCafeWebApi.Services.Accounting;
 using NineCafeWebApi.Services.Auth;
 using NineCafeWebApi.Services.Modules;
 using NineCafeWebApi.Services.Permissions;
@@ -102,6 +103,7 @@ namespace NineCafeWebApi
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IRecommendationRuleService, RecommendationRuleService>();
             builder.Services.AddScoped<IRecommendationService, RecommendationService>();
+            builder.Services.AddScoped<IAccountingService, AccountingService>();
 
             // 7. OpenAPI & Scalar Documentation
             builder.Services.AddOpenApi();
