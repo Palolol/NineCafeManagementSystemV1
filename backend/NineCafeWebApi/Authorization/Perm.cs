@@ -30,6 +30,21 @@ namespace NineCafeWebApi.Authorization
         public const string MODULE_UPDATE = "module.update";
         public const string MODULE_DELETE = "module.delete";
 
+        // PRODUCT
+        public const string PRODUCT_READ = "product.read";
+        public const string PRODUCT_CREATE = "product.create";
+        public const string PRODUCT_UPDATE = "product.update";
+        public const string PRODUCT_DELETE = "product.delete";
+
+        // RECOMMENDATION RULE
+        public const string RULE_READ = "rule.read";
+        public const string RULE_CREATE = "rule.create";
+        public const string RULE_UPDATE = "rule.update";
+        public const string RULE_DELETE = "rule.delete";
+
+        // RECOMMENDATION ENGINE
+        public const string RECOMMENDATION_READ = "recommendation.read";
+
         // Helper to retrieve all permission constants (useful for seeding DB)
         public static IReadOnlyList<string> GetAll()
         {

@@ -15,6 +15,8 @@ namespace NineCafeWebApi.Data
         public DbSet<Permission> Permissions { get; set; }
         public DbSet<RolePermission> RolePermissions { get; set; }
         public DbSet<UserRole> UserRoles { get; set; }
+        public DbSet<Product> Products { get; set; }
+        public DbSet<RecommendationRule> RecommendationRules { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -107,6 +109,31 @@ namespace NineCafeWebApi.Data
             modelBuilder.Entity<Module>()
                 .HasIndex(m => m.Name)
                 .IsUnique();
+
+            // ==========================================
+            // 4. Product & RecommendationRule (Knowledge Base)
+            // ==========================================
+            modelBuilder.Entity<Product>()
+                .HasIndex(p => p.Sku)
+                .IsUnique();
+
+            modelBuilder.Entity<RecommendationRule>()
+                .HasIndex(r => r.RuleCode)
+                .IsUnique();
+
+            modelBuilder.Entity<RecommendationRule>()
+                .HasOne(r => r.TriggerProduct)
+                .WithMany(p => p.TriggerRules)
+                .HasForeignKey(r => r.TriggerSku)
+                .HasPrincipalKey(p => p.Sku)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<RecommendationRule>()
+                .HasOne(r => r.TargetProduct)
+                .WithMany(p => p.TargetRules)
+                .HasForeignKey(r => r.TargetSku)
+                .HasPrincipalKey(p => p.Sku)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

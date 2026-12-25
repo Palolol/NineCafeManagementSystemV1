@@ -8,6 +8,9 @@ using NineCafeWebApi.Data;
 using NineCafeWebApi.Services.Auth;
 using NineCafeWebApi.Services.Modules;
 using NineCafeWebApi.Services.Permissions;
+using NineCafeWebApi.Services.Products;
+using NineCafeWebApi.Services.RecommendationRules;
+using NineCafeWebApi.Services.Recommendations;
 using NineCafeWebApi.Services.Roles;
 using NineCafeWebApi.Services.Users;
 using Scalar.AspNetCore;
@@ -96,6 +99,9 @@ namespace NineCafeWebApi
             builder.Services.AddScoped<IPermissionService, PermissionService>();
             builder.Services.AddScoped<IRoleService, RoleService>();
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IRecommendationRuleService, RecommendationRuleService>();
+            builder.Services.AddScoped<IRecommendationService, RecommendationService>();
 
             // 7. OpenAPI & Scalar Documentation
             builder.Services.AddOpenApi();
